@@ -1,0 +1,14 @@
+{
+  "shape": "backend",
+  "service": {
+    "command": "CALIBRATION_ADDR=127.0.0.1:18093 go run ./cmd/server",
+    "health": {"url":"http://127.0.0.1:18093/healthz","method":"GET","status":200,"contains":"healthy"},
+    "api": {"url":"http://127.0.0.1:18093/calibrations","method":"POST","body":"{\"device\":\"audit-device\",\"reference\":10,\"tolerance\":1}","status":201,"contains":"collecting"},
+    "startup_timeout_seconds": 20
+  },
+  "workflow_checks": [
+    {"workflow_id":"create-calibration","url":"http://127.0.0.1:18093/calibrations","method":"POST","body":"{\"device\":\"create-check\",\"reference\":11,\"tolerance\":1}","status":201,"contains":"collecting"},
+    {"workflow_id":"record-evidence","url":"http://127.0.0.1:18093/calibrations/runtime/evidence","method":"POST","body":"{\"reader\":\"runtime\",\"value\":10}","status":200,"contains":"evidence"},
+    {"workflow_id":"release-calibration","url":"http://127.0.0.1:18093/calibrations/runtime/release","method":"POST","body":"{\"reviewer\":\"runtime\"}","status":200,"contains":"released"}
+  ]
+}

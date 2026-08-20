@@ -1,0 +1,32 @@
+# calibration-release-hub-5866 Docker 交付说明
+
+## 项目概览
+- Calibration Release Hub 是供实验室工程师和质量协调员使用的设备校准结论服务。工程师创建一轮校准任务，提交多次测量证据；质量协调员在证据齐全且偏差满足规则时发布结论。
+- Go module: `calibration-release-hub`
+
+## 标准命令
+
+```bash
+go build ./...
+go test ./...
+```
+
+## 实际启动入口
+
+```bash
+go run ./cmd/server
+```
+
+## Docker 构建
+
+```bash
+./build_benzhi_docker.sh calibration-release-hub-5866-benzhi linux/amd64
+docker run --rm -it calibration-release-hub-5866-benzhi bash
+```
+
+## 环境
+
+- 基础镜像: `golang:1.26.2`
+- 依赖在镜像构建阶段预下载，容器内可直接执行 Go 构建和测试命令。
+- 代码目录: `/app`
+- 源码中检测到的服务端口: `10`, `18093`

@@ -1,0 +1,5 @@
+./catalog.go
+./compatibility.go
+./lookup.go
+./registry.go
+./catalog_test.go

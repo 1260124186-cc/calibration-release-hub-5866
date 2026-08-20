@@ -1,0 +1,14 @@
+./approval.go
+./audit.go
+./calibration.go
+./events.go
+./evidence.go
+./lifecycle.go
+./measurement.go
+./policy.go
+./reference_catalog.go
+./release.go
+./reporting.go
+./rules.go
+./summary.go
+./validation.go

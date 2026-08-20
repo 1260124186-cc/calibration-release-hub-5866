@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "calibration-release-hub",
+  "summary": "协调实验设备校准证据和结论发布的本地服务",
+  "user_roles": ["实验室工程师", "质量协调员", "设备维护员"],
+  "entities": ["calibration", "measurement-evidence", "release-decision"],
+  "workflows": [
+    {"id":"create-calibration","name":"创建校准任务","actor":"实验室工程师","entry":"POST /calibrations","steps":["校验设备标识和参考值","创建收集状态的任务"],"success":"返回校准任务标识","failure":"非法输入返回错误","verification":"调用创建接口并检查状态"},
+    {"id":"record-evidence","name":"提交测量证据","actor":"实验室工程师","entry":"POST /calibrations/{id}/evidence","steps":["校验任务状态","保存读数并刷新统计摘要"],"success":"返回更新后的证据数量","failure":"不存在任务返回错误","verification":"调用证据接口并检查数量"},
+    {"id":"release-calibration","name":"发布校准结论","actor":"质量协调员","entry":"POST /calibrations/{id}/release","steps":["汇总测量证据","校验偏差并写入发布结论"],"success":"返回已发布状态","failure":"证据不足或偏差超限返回错误","verification":"调用发布接口并检查状态"}
+  ],
+  "module_plan": [
+    {"package":"internal/api","workflow_ids":["create-calibration","record-evidence","release-calibration"]},
+    {"package":"internal/service","workflow_ids":["create-calibration","record-evidence","release-calibration"]},
+    {"package":"internal/domain","workflow_ids":["create-calibration","record-evidence","release-calibration"]},
+    {"package":"internal/store","workflow_ids":["create-calibration","record-evidence","release-calibration"]}
+  ],
+  "interfaces": [
+    {"name":"calibration HTTP API","workflow_ids":["create-calibration","record-evidence","release-calibration"]}
+  ]
+}
