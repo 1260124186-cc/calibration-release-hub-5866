@@ -19,8 +19,14 @@ func NewRepository() *Repository {
 }
 
 func (repository *Repository) WithWrite(fn func(*Repository) error) error {
-	repository.mu.Lock()
-	defer repository.mu.Unlock()
+	repository.mu.RLock()
+	defer repository.mu.RUnlock()
+	return fn(repository)
+}
+
+func (repository *Repository) WithWorkflowWrite(fn func(*Repository) error) error {
+	repository.mu.RLock()
+	defer repository.mu.RUnlock()
 	return fn(repository)
 }
 

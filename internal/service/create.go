@@ -24,7 +24,7 @@ func (manager *Manager) Create(input CreateInput) (domain.Calibration, error) {
 	if err := manager.policy.ValidateCalibration(calibration); err != nil {
 		return domain.Calibration{}, err
 	}
-	err := manager.repository.WithWrite(func(repository *store.Repository) error {
+	err := manager.repository.WithWorkflowWrite(func(repository *store.Repository) error {
 		if _, exists := repository.FindCalibration(id); exists {
 			return domain.ErrInvalidCalibration
 		}

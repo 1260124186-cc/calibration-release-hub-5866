@@ -1,4 +1,4 @@
-# calibration-release-hub-5866 Docker 交付说明
+# calibration-release-hub__001 Docker 交付说明
 
 ## 项目概览
 - Calibration Release Hub 是供实验室工程师和质量协调员使用的设备校准结论服务。工程师创建一轮校准任务，提交多次测量证据；质量协调员在证据齐全且偏差满足规则时发布结论。
@@ -20,8 +20,8 @@ go run ./cmd/server
 ## Docker 构建
 
 ```bash
-./build_benzhi_docker.sh calibration-release-hub-5866-benzhi linux/amd64
-docker run --rm -it calibration-release-hub-5866-benzhi bash
+./build_benzhi_docker.sh calibration-release-hub__001-benzhi linux/amd64
+docker run --rm -it calibration-release-hub__001-benzhi bash
 ```
 
 ## 环境
