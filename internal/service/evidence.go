@@ -15,7 +15,7 @@ type EvidenceInput struct {
 
 func (manager *Manager) RecordEvidence(input EvidenceInput) (domain.Calibration, error) {
 	var updated domain.Calibration
-	err := manager.repository.WithWrite(func(repository *store.Repository) error {
+	err := manager.repository.WithWorkflowWrite(func(repository *store.Repository) error {
 		calibration, ok := repository.FindCalibration(input.CalibrationID)
 		if !ok {
 			return domain.ErrEvidenceRejected

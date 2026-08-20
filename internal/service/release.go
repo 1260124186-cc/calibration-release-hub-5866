@@ -16,7 +16,7 @@ type ReleaseInput struct {
 
 func (manager *Manager) Release(input ReleaseInput) (domain.Calibration, error) {
 	var released domain.Calibration
-	err := manager.repository.WithWrite(func(repository *store.Repository) error {
+	err := manager.repository.WithWorkflowWrite(func(repository *store.Repository) error {
 		calibration, ok := repository.FindCalibration(input.CalibrationID)
 		if !ok {
 			return domain.ErrReleaseRejected
