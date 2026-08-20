@@ -39,3 +39,14 @@ func (decision ReleaseDecision) DisplayState() string {
 	}
 	return "reviewing"
 }
+
+func (decision ReleaseDecision) DecisionLabel() string {
+	if decision.IsPublished() {
+		return "approved by " + decision.Reviewer
+	}
+	return "pending review"
+}
+
+func (decision ReleaseDecision) HasValidReviewer() bool {
+	return decision.Reviewer != ""
+}

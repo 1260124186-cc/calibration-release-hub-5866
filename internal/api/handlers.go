@@ -51,7 +51,7 @@ func (server *Server) releaseCalibration(writer http.ResponseWriter, request *ht
 		writeError(writer, http.StatusConflict, err)
 		return
 	}
-	writeJSON(writer, http.StatusOK, map[string]any{"id": calibration.ID, "state": calibration.State, "released": calibration.Decision != nil})
+	writeJSON(writer, http.StatusOK, map[string]any{"id": calibration.ID, "state": calibration.State, "released": calibration.Decision != nil, "decision_state": calibration.Decision.DisplayState(), "reviewer": calibration.Decision.Reviewer})
 }
 
 func (server *Server) getCalibration(writer http.ResponseWriter, request *http.Request) {

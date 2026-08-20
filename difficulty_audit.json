@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "project_dir": "/Users/zhangchengcheng/work/ai-project/Trea/go-cc/go-cc-00036/_source/calibration-release-hub",
+  "bug_dir": "/Users/zhangchengcheng/work/ai-project/Trea/go-cc/go-cc-00036/2026-08-20/calibration-release-hub__006/env",
+  "manifest": "/Users/zhangchengcheng/work/ai-project/Trea/go-cc/go-cc-00036/_source/calibration-release-hub/difficulty_manifest.json",
+  "mechanism": "",
+  "workflow_id": "",
+  "chain_packages": [],
+  "errors": [
+    "缺少私有难度清单: difficulty_manifest.json"
+  ]
+}

@@ -2,10 +2,19 @@ package service
 
 import (
 	"math"
+	"time"
 
 	"calibration-release-hub/internal/domain"
 	"calibration-release-hub/internal/store"
 )
+
+func decisionForRelease(input ReleaseInput, average float64, deviation float64, evidence int, releasedAt time.Time) domain.ReleaseDecision {
+	decision := domain.NewDecision(input.Reviewer, average, deviation, evidence, releasedAt)
+	if input.Channel != "" {
+		decision.PolicyID = input.Channel
+	}
+	return decision
+}
 
 type ReleaseInput struct {
 	CalibrationID string
@@ -26,7 +35,7 @@ func (manager *Manager) Release(input ReleaseInput) (domain.Calibration, error) 
 		}
 		average := calibration.AverageReading()
 		deviation := math.Abs(average - calibration.Reference)
-		decision := domain.NewDecision(input.Reviewer, average, deviation, calibration.EvidenceCount(), manager.now())
+		decision := decisionForRelease(input, average, deviation, calibration.EvidenceCount(), manager.now())
 		calibration.Decision = &decision
 		calibration.State = domain.Released
 		calibration.UpdatedAt = manager.now()

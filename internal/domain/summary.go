@@ -18,6 +18,13 @@ func BuildSummary(calibration Calibration) Summary {
 	return Summary{CalibrationID: calibration.ID, Device: calibration.Device, State: calibration.State, EvidenceCount: calibration.EvidenceCount(), Average: average, Reference: calibration.Reference, Tolerance: calibration.Tolerance, Deviation: deviation, Published: calibration.Decision != nil && calibration.Decision.IsPublished()}
 }
 
+func (summary Summary) DecisionState() string {
+	if summary.Published {
+		return "released"
+	}
+	return string(summary.State)
+}
+
 func (summary Summary) WithinTolerance() bool {
 	if summary.Deviation < 0 {
 		return -summary.Deviation <= summary.Tolerance
