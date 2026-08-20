@@ -26,6 +26,12 @@ func (manager *Manager) Release(input ReleaseInput) (domain.Calibration, error) 
 		if err := manager.policy.ValidateRelease(calibration); err != nil {
 			return err
 		}
+		// 请求上下文已取消时不得提交发布状态，须在状态变更前拦截，避免脏数据落盘
+		if input.Context != nil {
+			if err := domain.ValidateWorkflowContext(input.Context); err != nil {
+				return err
+			}
+		}
 		average := calibration.AverageReading()
 		deviation := math.Abs(average - calibration.Reference)
 		decision := domain.NewDecision(input.Reviewer, average, deviation, calibration.EvidenceCount(), manager.now())
@@ -33,11 +39,6 @@ func (manager *Manager) Release(input ReleaseInput) (domain.Calibration, error) 
 		calibration.State = domain.Released
 		calibration.UpdatedAt = manager.now()
 		repository.SaveCalibration(calibration)
-		if input.Context != nil {
-			if err := domain.ValidateWorkflowContext(input.Context); err != nil {
-				return err
-			}
-		}
 		repository.AppendEvent(domain.NewEvent(manager.nextID("event"), calibration.ID, domain.ReleasePublished, input.Reviewer, input.Reason, repository.NextSequence(calibration.ID), manager.now()))
 		released = calibration
 		return nil
