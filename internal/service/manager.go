@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"fmt"
 	"sync/atomic"
 	"time"
@@ -45,3 +46,7 @@ func (manager *Manager) Instrumentation() *Instrumentation { return manager.trac
 func (manager *Manager) TraceSummary() string { return manager.trace.Summary() }
 
 func (manager *Manager) ExportTelemetry() telemetry.Export { return manager.trace.Export() }
+
+func (manager *Manager) workflowContext(_ context.Context) context.Context {
+	return context.Background()
+}

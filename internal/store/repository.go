@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"sync"
 
 	"calibration-release-hub/internal/domain"
@@ -22,6 +23,13 @@ func (repository *Repository) WithWrite(fn func(*Repository) error) error {
 	repository.mu.Lock()
 	defer repository.mu.Unlock()
 	return fn(repository)
+}
+
+func (repository *Repository) WithWriteContext(ctx context.Context, fn func(*Repository) error) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	return repository.WithWrite(fn)
 }
 
 func (repository *Repository) WithRead(fn func(*Repository)) {

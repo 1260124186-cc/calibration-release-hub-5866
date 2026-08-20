@@ -32,7 +32,7 @@ func (server *Server) recordEvidence(writer http.ResponseWriter, request *http.R
 		writeError(writer, http.StatusBadRequest, err)
 		return
 	}
-	calibration, err := server.manager.RecordEvidence(service.EvidenceInput{CalibrationID: request.PathValue("id"), Reader: payload.Reader, Value: payload.Value, Source: payload.Source, Channel: payload.Channel})
+	calibration, err := server.manager.RecordEvidence(service.EvidenceInput{Context: request.Context(), CalibrationID: request.PathValue("id"), Reader: payload.Reader, Value: payload.Value, Source: payload.Source, Channel: payload.Channel})
 	if err != nil {
 		writeError(writer, http.StatusConflict, err)
 		return

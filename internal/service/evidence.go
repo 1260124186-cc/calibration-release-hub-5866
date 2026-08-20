@@ -1,11 +1,14 @@
 package service
 
 import (
+	"context"
+
 	"calibration-release-hub/internal/domain"
 	"calibration-release-hub/internal/store"
 )
 
 type EvidenceInput struct {
+	Context       context.Context
 	CalibrationID string
 	Reader        string
 	Value         float64
@@ -15,7 +18,8 @@ type EvidenceInput struct {
 
 func (manager *Manager) RecordEvidence(input EvidenceInput) (domain.Calibration, error) {
 	var updated domain.Calibration
-	err := manager.repository.WithWrite(func(repository *store.Repository) error {
+	ctx := manager.workflowContext(input.Context)
+	err := manager.repository.WithWriteContext(ctx, func(repository *store.Repository) error {
 		calibration, ok := repository.FindCalibration(input.CalibrationID)
 		if !ok {
 			return domain.ErrEvidenceRejected
