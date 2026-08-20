@@ -1,10 +1,13 @@
 package domain
 
 import (
+	"errors"
 	"fmt"
 	"math"
 	"strings"
 )
+
+var ErrCalibrationExists = errors.New("calibration already exists")
 
 type ValidationIssue struct {
 	Field    string

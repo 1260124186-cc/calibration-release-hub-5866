@@ -26,7 +26,7 @@ func (manager *Manager) Create(input CreateInput) (domain.Calibration, error) {
 	}
 	err := manager.repository.WithWrite(func(repository *store.Repository) error {
 		if _, exists := repository.FindCalibration(id); exists {
-			return domain.ErrInvalidCalibration
+			return domain.ErrCalibrationExists
 		}
 		repository.SaveCalibration(calibration)
 		event := domain.NewEvent(manager.nextID("event"), id, domain.CalibrationCreated, input.Actor, "calibration created", repository.NextSequence(id), manager.now())

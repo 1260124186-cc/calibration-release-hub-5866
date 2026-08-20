@@ -18,7 +18,7 @@ func (server *Server) createCalibration(writer http.ResponseWriter, request *htt
 		writeError(writer, http.StatusBadRequest, err)
 		return
 	}
-	calibration, err := server.manager.Create(service.CreateInput{Device: payload.Device, Reference: payload.Reference, Tolerance: payload.Tolerance, Actor: payload.Actor})
+	calibration, err := server.manager.Create(service.CreateInput{ID: payload.ID, Device: payload.Device, Reference: payload.Reference, Tolerance: payload.Tolerance, Actor: payload.Actor})
 	if err != nil {
 		writeError(writer, http.StatusBadRequest, err)
 		return

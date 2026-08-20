@@ -6,6 +6,7 @@ import (
 )
 
 type createRequest struct {
+	ID        string  `json:"id"`
 	Device    string  `json:"device"`
 	Reference float64 `json:"reference"`
 	Tolerance float64 `json:"tolerance"`

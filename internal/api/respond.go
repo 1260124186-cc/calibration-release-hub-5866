@@ -7,6 +7,8 @@ import (
 
 type errorResponse struct {
 	Error string `json:"error"`
+	Code  string `json:"code"`
+	Retry bool   `json:"retry"`
 }
 
 func writeJSON(writer http.ResponseWriter, status int, value any) {
@@ -16,7 +18,8 @@ func writeJSON(writer http.ResponseWriter, status int, value any) {
 }
 
 func writeError(writer http.ResponseWriter, status int, err error) {
-	writeJSON(writer, status, errorResponse{Error: err.Error()})
+	envelope := classifyError(err.Error())
+	writeJSON(writer, status, errorResponse{Error: envelope.Message, Code: envelope.Code, Retry: envelope.Retry})
 }
 
 func requestID(request *http.Request) string {
