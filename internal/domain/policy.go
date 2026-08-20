@@ -1,6 +1,7 @@
 package domain
 
 import (
+	"context"
 	"errors"
 	"math"
 
@@ -10,6 +11,15 @@ import (
 var ErrInvalidCalibration = errors.New("invalid calibration")
 var ErrEvidenceRejected = errors.New("evidence rejected")
 var ErrReleaseRejected = errors.New("release rejected")
+
+func ValidateWorkflowContext(ctx context.Context) error {
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	default:
+		return nil
+	}
+}
 
 type Policy struct {
 	MinimumEvidence int

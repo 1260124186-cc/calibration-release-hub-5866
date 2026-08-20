@@ -1,6 +1,0 @@
-./decode.go
-./errors.go
-./handlers.go
-./middleware.go
-./respond.go
-./server.go

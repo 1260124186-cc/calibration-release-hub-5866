@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 )
@@ -22,6 +23,10 @@ type evidenceRequest struct {
 type releaseRequest struct {
 	Reviewer string `json:"reviewer"`
 	Reason   string `json:"reason"`
+}
+
+type requestContext struct {
+	Context context.Context
 }
 
 func decodeJSON(request *http.Request, destination any) error {

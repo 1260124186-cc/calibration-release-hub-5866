@@ -46,7 +46,7 @@ func (server *Server) releaseCalibration(writer http.ResponseWriter, request *ht
 		writeError(writer, http.StatusBadRequest, err)
 		return
 	}
-	calibration, err := server.manager.Release(service.ReleaseInput{CalibrationID: request.PathValue("id"), Reviewer: payload.Reviewer, Reason: payload.Reason})
+	calibration, err := server.manager.Release(service.ReleaseInput{CalibrationID: request.PathValue("id"), Reviewer: payload.Reviewer, Reason: payload.Reason, Context: request.Context()})
 	if err != nil {
 		writeError(writer, http.StatusConflict, err)
 		return

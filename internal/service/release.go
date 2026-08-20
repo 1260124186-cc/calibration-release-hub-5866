@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"math"
 
 	"calibration-release-hub/internal/domain"
@@ -12,6 +13,7 @@ type ReleaseInput struct {
 	Reviewer      string
 	Reason        string
 	Channel       string
+	Context       context.Context
 }
 
 func (manager *Manager) Release(input ReleaseInput) (domain.Calibration, error) {
@@ -31,6 +33,11 @@ func (manager *Manager) Release(input ReleaseInput) (domain.Calibration, error) 
 		calibration.State = domain.Released
 		calibration.UpdatedAt = manager.now()
 		repository.SaveCalibration(calibration)
+		if input.Context != nil {
+			if err := domain.ValidateWorkflowContext(input.Context); err != nil {
+				return err
+			}
+		}
 		repository.AppendEvent(domain.NewEvent(manager.nextID("event"), calibration.ID, domain.ReleasePublished, input.Reviewer, input.Reason, repository.NextSequence(calibration.ID), manager.now()))
 		released = calibration
 		return nil
