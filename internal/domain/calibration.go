@@ -42,11 +42,12 @@ func (calibration Calibration) AverageReading() float64 {
 }
 
 func (calibration Calibration) Copy() Calibration {
-	copy := calibration
-	copy.Evidence = append(copy.Evidence, calibration.Evidence...)
+	replica := calibration
+	// 重新分配底层数组，避免与源 slice 共享导致自追加污染
+	replica.Evidence = append([]Evidence{}, calibration.Evidence...)
 	if calibration.Decision != nil {
 		decision := *calibration.Decision
-		copy.Decision = &decision
+		replica.Decision = &decision
 	}
-	return copy
+	return replica
 }
