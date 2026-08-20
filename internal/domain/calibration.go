@@ -30,6 +30,10 @@ func (calibration Calibration) EvidenceCount() int {
 	return len(calibration.Evidence)
 }
 
+func (calibration Calibration) DecisionReviewer() string {
+	return calibration.Decision.Reviewer
+}
+
 func (calibration Calibration) AverageReading() float64 {
 	if len(calibration.Evidence) == 0 {
 		return 0
