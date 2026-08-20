@@ -12,7 +12,8 @@ func (repository *Repository) FindCalibration(id string) (domain.Calibration, bo
 	if !ok {
 		return domain.Calibration{}, false
 	}
-	return calibration.Copy(), true
+	calibration = calibration.Copy()
+	return calibration, true
 }
 
 func (repository *Repository) ListCalibrations() []domain.Calibration {

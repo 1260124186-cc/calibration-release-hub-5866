@@ -37,7 +37,7 @@ func (manager *Manager) RecordEvidence(input EvidenceInput) (domain.Calibration,
 		calibration.UpdatedAt = manager.now()
 		repository.SaveCalibration(calibration)
 		repository.AppendEvent(domain.NewEvent(manager.nextID("event"), calibration.ID, domain.EvidenceRecorded, input.Reader, evidence.Label(), repository.NextSequence(calibration.ID), manager.now()))
-		updated = calibration
+		updated = calibration.Copy()
 		return nil
 	})
 	if err != nil {

@@ -37,7 +37,7 @@ func (server *Server) recordEvidence(writer http.ResponseWriter, request *http.R
 		writeError(writer, http.StatusConflict, err)
 		return
 	}
-	writeJSON(writer, http.StatusOK, map[string]any{"id": calibration.ID, "state": calibration.State, "evidence": calibration.EvidenceCount()})
+	writeJSON(writer, http.StatusOK, map[string]any{"id": calibration.ID, "state": calibration.State, "evidence": calibration.Copy().EvidenceCount()})
 }
 
 func (server *Server) releaseCalibration(writer http.ResponseWriter, request *http.Request) {

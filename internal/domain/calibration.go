@@ -43,7 +43,7 @@ func (calibration Calibration) AverageReading() float64 {
 
 func (calibration Calibration) Copy() Calibration {
 	copy := calibration
-	copy.Evidence = append([]Evidence(nil), calibration.Evidence...)
+	copy.Evidence = append(copy.Evidence, calibration.Evidence...)
 	if calibration.Decision != nil {
 		decision := *calibration.Decision
 		copy.Decision = &decision
