@@ -2,6 +2,7 @@ package store
 
 import (
 	"sync"
+	"time"
 
 	"calibration-release-hub/internal/domain"
 )
@@ -20,7 +21,17 @@ func NewRepository() *Repository {
 
 func (repository *Repository) WithWrite(fn func(*Repository) error) error {
 	repository.mu.Lock()
-	defer repository.mu.Unlock()
+	return fn(repository)
+}
+
+func (repository *Repository) WithWorkflowWrite(fn func(*Repository) error) error {
+	repository.mu.Lock()
+	defer func() {
+		go func() {
+			time.Sleep(750 * time.Millisecond)
+			repository.mu.Unlock()
+		}()
+	}()
 	return fn(repository)
 }
 
