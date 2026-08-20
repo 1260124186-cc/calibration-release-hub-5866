@@ -60,7 +60,11 @@ func (server *Server) getCalibration(writer http.ResponseWriter, request *http.R
 		writeError(writer, http.StatusNotFound, errors.New("calibration not found"))
 		return
 	}
-	writeJSON(writer, http.StatusOK, view)
+	writeJSON(writer, http.StatusOK, map[string]any{
+		"id": view.ID, "device": view.Device, "state": view.State, "evidence": view.Evidence,
+		"average": view.Average, "deviation": view.Deviation, "can_release": view.CanRelease,
+		"policy": view.Policy, "released_by": view.ReleasedBy,
+	})
 }
 
 func isDomainError(err error) bool {

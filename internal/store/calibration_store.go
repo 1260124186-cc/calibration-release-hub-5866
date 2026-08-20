@@ -15,6 +15,11 @@ func (repository *Repository) FindCalibration(id string) (domain.Calibration, bo
 	return calibration.Copy(), true
 }
 
+func (repository *Repository) HasReleaseDecision(id string) bool {
+	calibration, ok := repository.calibrations[id]
+	return ok && calibration.Decision != nil && calibration.Decision.IsPublished()
+}
+
 func (repository *Repository) ListCalibrations() []domain.Calibration {
 	items := make([]domain.Calibration, 0, len(repository.calibrations))
 	for _, calibration := range repository.calibrations {

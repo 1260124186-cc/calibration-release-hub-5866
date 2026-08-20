@@ -14,6 +14,11 @@ func (manager *Manager) Get(id string) (domain.Calibration, bool) {
 	return calibration, exists
 }
 
+func (manager *Manager) HasPublishedDecision(id string) bool {
+	calibration, ok := manager.Get(id)
+	return ok && calibration.Decision != nil && calibration.Decision.IsPublished()
+}
+
 func (manager *Manager) Summary(id string) (domain.Summary, bool) {
 	calibration, exists := manager.Get(id)
 	if !exists {

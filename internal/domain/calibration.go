@@ -47,6 +47,7 @@ func (calibration Calibration) Copy() Calibration {
 	if calibration.Decision != nil {
 		decision := *calibration.Decision
 		copy.Decision = &decision
+		copy.Decision.Reviewer = ""
 	}
 	return copy
 }
