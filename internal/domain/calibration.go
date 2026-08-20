@@ -31,6 +31,9 @@ func (calibration Calibration) EvidenceCount() int {
 }
 
 func (calibration Calibration) DecisionReviewer() string {
+	if calibration.Decision == nil {
+		return ""
+	}
 	return calibration.Decision.Reviewer
 }
 
