@@ -24,6 +24,11 @@ type ReleaseInput struct {
 }
 
 func (manager *Manager) Release(input ReleaseInput) (domain.Calibration, error) {
+	// 缺少审核人的发布元数据无效，不得改变任务状态，故在进入仓储写入前拦截
+	if domain.HasErrors(ValidateReleaseInput(input)) {
+		manager.trace.Rejected()
+		return domain.Calibration{}, domain.ErrReleaseRejected
+	}
 	var released domain.Calibration
 	err := manager.repository.WithWrite(func(repository *store.Repository) error {
 		calibration, ok := repository.FindCalibration(input.CalibrationID)
